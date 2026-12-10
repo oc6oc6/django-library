@@ -1,10 +1,11 @@
 
+{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <title>Регистрация</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
 </head>
 <body>
 
@@ -40,9 +41,9 @@
 
 <p>
     Уже зарегистрированы?
-    <a href="avtoriz.html">Авторизация</a>
+    <a href="{% url 'avtoriz' %}">Авторизация</a>
 </p>
 
-<script src="regist.js"></script>
+<script src="{% static 'main/js/regist.js' %}"></script>
 </body>
 </html>
