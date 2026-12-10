@@ -21,47 +21,33 @@
         <th>Статус</th>
     </tr>
 
+    {% for application in applications %}
     <tr>
-        <td>1</td>
-        <td>Иван</td>
-        <td>HTML и CSS</td>
-        <td>Хочу научиться создавать сайты</td>
+        <td>{{ application.id }}</td>
+        <td>{{ application.user_name }}</td>
+        <td>{{ application.course }}</td>
         <td>
-            <select>
-                <option>Новая</option>
-                <option>Идет обучение</option>
-                <option>Обучение завершено</option>
-            </select>
+            Дата начала: {{ application.start_date|date:"d.m.Y" }}<br>
+            Оплата: {{ application.payment }}
+        </td>
+        <td>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="application_id" value="{{ application.id }}">
+                <select name="status">
+                    {% for value, label in application.Status.choices %}
+                    <option value="{{ value }}" {% if application.status == value %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit">Сохранить</button>
+            </form>
         </td>
     </tr>
-
+    {% empty %}
     <tr>
-        <td>2</td>
-        <td>Мария</td>
-        <td>JavaScript</td>
-        <td>Хочу изучить программирование</td>
-        <td>
-            <select>
-                <option>Новая</option>
-                <option>Идет обучение</option>
-                <option>Обучение завершено</option>
-            </select>
-        </td>
+        <td colspan="5">Заявок пока нет</td>
     </tr>
-
-    <tr>
-        <td>3</td>
-        <td>Александр</td>
-        <td>Python</td>
-        <td>Интересуюсь программированием</td>
-        <td>
-            <select>
-                <option>Новая</option>
-                <option>Идет обучение</option>
-                <option>Обучение завершено</option>
-            </select>
-        </td>
-    </tr>
+    {% endfor %}
 
 </table>
 
@@ -70,11 +56,11 @@
     Выйти
 </button>
 
-<!-- <script>
+<script>
 if (sessionStorage.getItem("admin") != "yes") {
-    location.href = "avtoriz.html";
+    window.location.href = "{% url 'avtoriz' %}";
 }
-</script> -->
+</script>
 
 </body>
 </html>

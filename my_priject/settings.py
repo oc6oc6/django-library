@@ -81,6 +81,18 @@ DATABASES = {
     }
 }
 
+# PostgreSQL (закомментировано до указания реальных данных)
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': 'ваше_название',
+#         'USER': 'postgres',
+#         'PASSWORD': 'ваш_пароль',
+#         'HOST': 'localhost',j,y
+#         'PORT': '5432',
+#     }
+# }
+
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators

@@ -10,7 +10,8 @@
 
 <h2>Создание заявки</h2>
 
-<form id="form">
+<form id="form" method="post">
+    {% csrf_token %}
     <label>Название курса:</label>
     <input type="text" id="course" required>
 
