@@ -10,17 +10,21 @@
 
 <h2>Создание заявки</h2>
 
+{% if error %}
+<p style="color: red;">{{ error }}</p>
+{% endif %}
+
 <form id="form" method="post">
     {% csrf_token %}
     <label>Название курса:</label>
-    <input type="text" id="course" required>
+    <input type="text" id="course" name="course" required>
 
     <label>Желаемая дата начала обучения:</label>
-    <input type="date" id="date" required>
+    <input type="date" id="date" name="date" required>
 
     <label>Способ оплаты:</label>
 
-    <select id="payment" required>
+    <select id="payment" name="payment" required>
         <option value="">Выберите способ оплаты</option>
         <option value="cash">Наличными</option>
         <option value="transfer">Переводом по номеру телефона</option>

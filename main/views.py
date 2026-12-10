@@ -1,4 +1,5 @@
 from django.shortcuts import redirect, render
+from django.utils.dateparse import parse_date
 from .models import Application
 
 def regist(request):
@@ -19,11 +20,20 @@ def adminka(request):
 
 def forma(request):
     if request.method == 'POST':
+        course = request.POST.get('course', '').strip()
+        start_date = parse_date(request.POST.get('date', ''))
+        payment = request.POST.get('payment', '').strip()
+
+        if not course or not start_date or not payment:
+            return render(request, 'main/forma.html', {
+                'error': 'Заполните название курса, дату начала и способ оплаты.'
+            })
+
         Application.objects.create(
             user_name=request.session.get('login', 'Пользователь'),
-            course=request.POST.get('course', ''),
-            start_date=request.POST.get('date'),
-            payment=request.POST.get('payment', ''),
+            course=course,
+            start_date=start_date,
+            payment=payment,
         )
         return redirect('zayavka')
     return render(request, 'main/forma.html')

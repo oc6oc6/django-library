@@ -13,16 +13,12 @@
 <p><a href="{% url 'forma' %}">Создать новую заявку</a></p>
 
 
-{% for application in applications %}
-<h3>Заявка №{{ application.id }}</h3>
-<p>Курс: {{ application.course }}</p>
-<p>Желаемая дата начала: {{ application.start_date|date:"d.m.Y" }}</p>
-<p>Способ оплаты: {{ application.get_payment_display|default:application.payment }}</p>
-<p>Статус: {{ application.get_status_display }}</p>
+<h3>Заявка №1</h3>
+<p id="p1">Услуга: Курсы программирования</p>
+<p id="p1">Дата подачи: 15.10.2026</p>
+<p id="p1">Статус: На рассмотрении</p>
+
 <hr>
-{% empty %}
-<p>У вас пока нет заявок.</p>
-{% endfor %}
 
 <h2>Оставить отзыв</h2>
 
