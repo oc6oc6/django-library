@@ -1,16 +1,15 @@
-{% load static %}
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <title>Мои заявки</title>
-    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <h2>Мои заявки</h2>
 
-<p><a href="{% url 'forma' %}">Создать новую заявку</a></p>
+<p><a href="forma.html">Создать новую заявку</a></p>
 
 
 <h3>Заявка №1</h3>
@@ -32,6 +31,6 @@
 <h3>Мои отзывы</h3>
 <div id="reviews"></div>
 
-<script src="{% static 'main/js/zayavka.js' %}"></script>
+<script src="zayavka.js"></script>
 </body>
 </html>
