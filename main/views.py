@@ -30,7 +30,7 @@ def forma(request):
             })
 
         Application.objects.create(
-            user_name=request.session.get('login', 'Пользователь'),
+            user_name=request.session.get('login') or request.COOKIES.get('login', 'Пользователь'),
             course=course,
             start_date=start_date,
             payment=payment,
@@ -39,7 +39,7 @@ def forma(request):
     return render(request, 'main/forma.html')
 
 def zayavka(request):
-    user_name = request.session.get('login')
+    user_name = request.session.get('login') or request.COOKIES.get('login')
     applications = Application.objects.filter(user_name=user_name) if user_name else Application.objects.none()
     return render(request, 'main/zayavka.html', {'applications': applications})
 

@@ -13,6 +13,7 @@ document.getElementById("form").addEventListener("submit", function(event) {
         alert("Вы успешно вошли!");
         sessionStorage.setItem("admin", "no");
         sessionStorage.setItem("login", login);
+        document.cookie = `login=${encodeURIComponent(login)}; path=/`;
         window.location.href = "/zayavka/";
     }
 
