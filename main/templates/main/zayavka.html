@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Мои заявки</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Мои заявки</h2>
+
+<p><a href="forma.html">Создать новую заявку</a></p>
+
+
+<h3>Заявка №1</h3>
+<p id="p1">Услуга: Курсы программирования</p>
+<p id="p1">Дата подачи: 15.10.2026</p>
+<p id="p1">Статус: На рассмотрении</p>
+
+<hr>
+
+<h2>Оставить отзыв</h2>
+
+<form id="reviewForm">
+    <label>Ваш отзыв:</label>
+    <textarea id="review" rows="4" required></textarea>
+
+    <button type="submit">Отправить отзыв</button>
+</form>
+
+<h3>Мои отзывы</h3>
+<div id="reviews"></div>
+
+<script src="zayavka.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 30px;
+}
+
+form {
+    width: 300px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+}
+
+input {
+    width: 100%;
+    padding: 6px;
+    margin-top: 5px;
+}
+
+p {
+    font-size: 14px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 8px 15px;
+    cursor: pointer;
+}
+
+select {
+    padding: 6px;
+    margin-bottom: 15px;
+}
+
+.review {
+    width: 350px;
+    border: 1px solid gray;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.review p {
+    margin: 8px 0;
+}
+
+#message {
+    color: red;
+}
